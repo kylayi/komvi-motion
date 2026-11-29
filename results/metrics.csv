@@ -1,0 +1,41 @@
+video,scenario,aspect,detector,tracker,frames,TP,FP,FN,precision,recall,f1,mean_iou,position_error,position_error_median,track_recall,id_switches,n_track_ids,speed_error,det_time_s,trk_time_s,fps
+v01_jalan_pelan,1 orang jalan santai kiri -> kanan,Baseline,FrameDiff,Centroid,366,262,6,0,0.9776,1.0,0.9887,0.9166,5.6992,2.5,0.9924,2,2,54.2612,0.8961,0.0244,397.6181
+v01_jalan_pelan,1 orang jalan santai kiri -> kanan,Baseline,FrameDiff,Centroid+LK,366,262,6,0,0.9776,1.0,0.9887,0.9166,5.6992,2.5,0.9924,1,2,54.2612,0.8961,1.2504,170.5126
+v01_jalan_pelan,1 orang jalan santai kiri -> kanan,Baseline,MOG2,Centroid,366,260,35,2,0.8814,0.9924,0.9336,0.9082,10.4528,1.5,0.9809,0,4,32.2152,1.6407,0.0179,220.6719
+v01_jalan_pelan,1 orang jalan santai kiri -> kanan,Baseline,MOG2,Centroid+LK,366,260,35,2,0.8814,0.9924,0.9336,0.9082,10.4186,1.5,0.9885,0,4,30.9814,1.6407,0.9809,139.6106
+v02_jalan_cepat,1 orang jalan cepat / setengah lari,Kecepatan,FrameDiff,Centroid,183,107,6,0,0.9469,1.0,0.9727,0.8969,7.3811,6.0,1.0,0,1,27.926,0.3916,0.0077,458.3384
+v02_jalan_cepat,1 orang jalan cepat / setengah lari,Kecepatan,FrameDiff,Centroid+LK,183,107,6,0,0.9469,1.0,0.9727,0.8969,7.3811,6.0,1.0,0,1,27.926,0.3916,0.2956,266.3257
+v02_jalan_cepat,1 orang jalan cepat / setengah lari,Kecepatan,MOG2,Centroid,183,107,5,0,0.9554,1.0,0.9772,0.8845,14.8058,1.0,1.0,0,2,39.5573,0.8172,0.0095,221.3547
+v02_jalan_cepat,1 orang jalan cepat / setengah lari,Kecepatan,MOG2,Centroid+LK,183,107,5,0,0.9554,1.0,0.9772,0.8845,14.8058,1.0,1.0,0,2,39.5573,0.8172,0.4015,150.1609
+v03_lari,1 orang lari (pada rekaman: kiri -> kanan),Kecepatan tinggi,FrameDiff,Centroid,142,61,3,1,0.9531,0.9839,0.9683,0.8487,13.2014,12.75,0.9355,0,1,35.6923,0.409,0.0094,339.3671
+v03_lari,1 orang lari (pada rekaman: kiri -> kanan),Kecepatan tinggi,FrameDiff,Centroid+LK,142,61,3,1,0.9531,0.9839,0.9683,0.8487,13.2014,12.75,0.9355,0,1,35.6923,0.409,0.2792,206.3522
+v03_lari,1 orang lari (pada rekaman: kiri -> kanan),Kecepatan tinggi,MOG2,Centroid,142,62,5,0,0.9254,1.0,0.9612,0.8731,15.1915,1.5,0.9516,0,2,53.9371,0.7118,0.0091,196.9758
+v03_lari,1 orang lari (pada rekaman: kiri -> kanan),Kecepatan tinggi,MOG2,Centroid+LK,142,62,5,0,0.9254,1.0,0.9612,0.8731,15.1915,1.5,0.9516,0,2,53.9371,0.7118,0.2443,148.5218
+v04_bolak_balik,"1 orang jalan, putar balik, kembali",Perubahan arah,FrameDiff,Centroid,280,236,14,7,0.944,0.9712,0.9574,0.8835,8.0266,6.5,0.9794,1,2,46.2125,0.6106,0.0127,449.1808
+v04_bolak_balik,"1 orang jalan, putar balik, kembali",Perubahan arah,FrameDiff,Centroid+LK,280,236,14,7,0.944,0.9712,0.9574,0.8835,8.1771,6.5,0.9877,0,1,49.9212,0.6106,0.6883,215.5632
+v04_bolak_balik,"1 orang jalan, putar balik, kembali",Perubahan arah,MOG2,Centroid,280,224,32,19,0.875,0.9218,0.8978,0.8551,15.9347,7.8262,0.9095,1,5,109.0609,1.4257,0.0145,194.427
+v04_bolak_balik,"1 orang jalan, putar balik, kembali",Perubahan arah,MOG2,Centroid+LK,280,224,32,19,0.875,0.9218,0.8978,0.8551,15.7126,7.9131,0.9465,1,4,104.7707,1.4257,0.6819,132.853
+v05_berhenti,"Jalan, berhenti ~3 detik di tengah, lanjut",Objek diam,FrameDiff,Centroid,318,167,14,82,0.9227,0.6707,0.7767,0.8758,9.8661,5.0,0.6586,3,4,101.6244,0.8198,0.0203,378.4972
+v05_berhenti,"Jalan, berhenti ~3 detik di tengah, lanjut",Objek diam,FrameDiff,Centroid+LK,318,167,14,82,0.9227,0.6707,0.7767,0.8758,14.2549,5.5,0.739,3,4,75.9392,0.8198,0.4553,249.3928
+v05_berhenti,"Jalan, berhenti ~3 detik di tengah, lanjut",Objek diam,MOG2,Centroid,318,216,8,33,0.9643,0.8675,0.9133,0.847,14.9116,6.2914,0.8273,1,2,52.2131,1.3747,0.0161,228.6492
+v05_berhenti,"Jalan, berhenti ~3 detik di tengah, lanjut",Objek diam,MOG2,Centroid+LK,318,216,8,33,0.9643,0.8675,0.9133,0.847,20.6145,8.5073,0.9076,1,2,47.6378,1.3747,0.5283,167.1004
+v06_dua_berpapasan,"2 orang dari arah berlawanan, berpapasan","Multi-objek, ID tertukar",FrameDiff,Centroid,221,234,19,32,0.9249,0.8797,0.9017,0.8107,12.3101,5.75,0.8045,7,6,63.6942,0.4872,0.0206,435.2075
+v06_dua_berpapasan,"2 orang dari arah berlawanan, berpapasan","Multi-objek, ID tertukar",FrameDiff,Centroid+LK,221,234,19,32,0.9249,0.8797,0.9017,0.8107,10.9368,7.0795,0.9398,5,5,77.3475,0.4872,0.9606,152.6427
+v06_dua_berpapasan,"2 orang dari arah berlawanan, berpapasan","Multi-objek, ID tertukar",MOG2,Centroid,221,225,44,41,0.8364,0.8459,0.8411,0.8022,16.5886,5.75,0.797,4,11,67.9525,1.2295,0.0139,177.7425
+v06_dua_berpapasan,"2 orang dari arah berlawanan, berpapasan","Multi-objek, ID tertukar",MOG2,Centroid+LK,221,225,44,41,0.8364,0.8459,0.8411,0.8022,16.0966,8.0,0.906,8,9,85.939,1.2295,1.0587,96.5836
+v07_dua_beriringan,"2 orang jalan searah berdekatan, lalu berpisah",Objek menempel,FrameDiff,Centroid,231,202,20,57,0.9099,0.7799,0.8399,0.6956,21.6686,8.0,0.6834,2,2,80.9935,0.528,0.0138,426.3497
+v07_dua_beriringan,"2 orang jalan searah berdekatan, lalu berpisah",Objek menempel,FrameDiff,Centroid+LK,231,202,20,57,0.9099,0.7799,0.8399,0.6956,22.9436,8.6161,0.7027,3,2,85.7034,0.528,0.7229,184.6695
+v07_dua_beriringan,"2 orang jalan searah berdekatan, lalu berpisah",Objek menempel,MOG2,Centroid,231,168,31,91,0.8442,0.6486,0.7336,0.7528,24.7467,19.0066,0.5985,3,6,89.4937,1.0615,0.0132,214.9563
+v07_dua_beriringan,"2 orang jalan searah berdekatan, lalu berpisah",Objek menempel,MOG2,Centroid+LK,231,168,31,91,0.8442,0.6486,0.7336,0.7528,27.1261,22.5056,0.668,5,5,149.4491,1.0615,0.7573,127.0108
+v08_occlusion,Orang lewat di belakang penghalang (tiang),Occlusion,FrameDiff,Centroid,227,151,51,6,0.7475,0.9618,0.8412,0.7896,18.9564,11.25,0.9682,1,5,69.8042,0.5028,0.0107,442.0778
+v08_occlusion,Orang lewat di belakang penghalang (tiang),Occlusion,FrameDiff,Centroid+LK,227,151,51,6,0.7475,0.9618,0.8412,0.7896,18.9564,11.25,0.9682,1,4,69.8042,0.5028,0.7171,186.0761
+v08_occlusion,Orang lewat di belakang penghalang (tiang),Occlusion,MOG2,Centroid,227,150,78,7,0.6579,0.9554,0.7792,0.8127,21.0986,16.0,0.9618,1,5,85.062,1.1703,0.0156,191.4077
+v08_occlusion,Orang lewat di belakang penghalang (tiang),Occlusion,MOG2,Centroid+LK,227,150,78,7,0.6579,0.9554,0.7792,0.8127,21.0986,16.0,0.9618,1,5,85.062,1.1703,0.8142,114.3825
+v09_lampu_redup,Skenario v01 dengan lampu diredupkan,Cahaya rendah,FrameDiff,Centroid,324,84,90,67,0.4828,0.5563,0.5169,0.6516,36.4111,44.0894,0.6755,13,5,659.3207,0.7737,0.0215,407.4306
+v09_lampu_redup,Skenario v01 dengan lampu diredupkan,Cahaya rendah,FrameDiff,Centroid+LK,324,84,90,67,0.4828,0.5563,0.5169,0.6516,34.8299,43.0,0.6821,14,4,628.2531,0.7737,0.8908,194.6572
+v09_lampu_redup,Skenario v01 dengan lampu diredupkan,Cahaya rendah,MOG2,Centroid,324,144,50,7,0.7423,0.9536,0.8348,0.6842,26.8683,16.2788,0.8013,2,5,60.2077,1.6355,0.0152,196.274
+v09_lampu_redup,Skenario v01 dengan lampu diredupkan,Cahaya rendah,MOG2,Centroid+LK,324,144,50,7,0.7423,0.9536,0.8348,0.6842,29.2597,23.2623,0.9404,2,5,103.5907,1.6355,0.5189,150.3844
+v10_lampu_berubah,Lampu dimatikan/dinyalakan saat orang lewat,Perubahan pencahayaan,FrameDiff,Centroid,299,212,63,10,0.7709,0.955,0.8531,0.7757,18.8975,4.5,0.9324,9,4,165.983,0.7239,0.0194,402.224
+v10_lampu_berubah,Lampu dimatikan/dinyalakan saat orang lewat,Perubahan pencahayaan,FrameDiff,Centroid+LK,299,212,63,10,0.7709,0.955,0.8531,0.7757,19.6126,4.75,0.964,8,3,155.2895,0.7239,0.8501,189.962
+v10_lampu_berubah,Lampu dimatikan/dinyalakan saat orang lewat,Perubahan pencahayaan,MOG2,Centroid,299,207,49,15,0.8086,0.9324,0.8661,0.7542,22.1945,13.75,0.8739,1,4,66.9531,1.5104,0.0217,195.1671
+v10_lampu_berubah,Lampu dimatikan/dinyalakan saat orang lewat,Perubahan pencahayaan,MOG2,Centroid+LK,299,207,49,15,0.8086,0.9324,0.8661,0.7542,22.196,13.75,0.8739,1,5,59.5959,1.5104,0.9308,122.4854

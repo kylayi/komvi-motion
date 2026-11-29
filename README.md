@@ -1,128 +1,76 @@
-# Final Project — Computer Vision
+# Final Project Computer Vision — P02 Motion Detection & Object Tracking
 
-**Bahasa pemrograman:** Python  
-**Library utama:** OpenCV, NumPy, Matplotlib  
-**Anggota kelompok:** 8–9 mahasiswa
+Deteksi objek bergerak dan pelacakan lintasannya pada 10 video kamera statis.
+Proyek ini membandingkan **Frame Differencing vs MOG2** dan dua konfigurasi tracking:
+**Centroid** vs **Centroid + optical flow Lucas-Kanade**. Instruksi tugas asli ada di [`TUGAS.md`](TUGAS.md).
 
-> **Tujuan:** Merancang, mengimplementasikan, dan mengevaluasi solusi *computer vision* untuk menyelesaikan permasalahan nyata.
+## Cara menjalankan
 
-## 1. Pilih satu dari empat proyek
-
-| Kode | Proyek | Target utama | Metode inti | Evaluasi utama |
-|---|---|---|---|---|
-| **P01** | Automatic Document Scanner | Memindai foto dokumen dengan koreksi perspektif | Filtering, Canny, contours, perspective transform | Corner error, success rate, runtime |
-| **P02** | Motion Detection & Object Tracking | Mendeteksi dan melacak pergerakan objek | Frame differencing, MOG2, contours, optical flow/tracking | Precision/recall, position error, FPS |
-| **P03** | Stereo Vision & Depth Estimation | Memperkirakan disparity/kedalaman dari pasangan stereo | Rectification, StereoBM, StereoSGBM | Disparity/depth MAE jika ada ground truth, valid-pixel rate |
-| **P04** | Visual Inspection & Object Measurement | Mengukur dimensi dan/atau memeriksa cacat visual | Thresholding/segmentation, morphology, contours, calibration | Measurement MAE, precision/recall/F1 jika klasifikasi |
-
-### P01 — Automatic Document Scanner
-
-**Masalah:** Memperbaiki foto dokumen yang miring atau kurang jelas menjadi hasil pemindaian yang rapi.
-
-**Tahapan:**
-
-1. Ambil minimal **30 foto** dengan variasi latar, sudut, dan pencahayaan.
-2. Lakukan preprocessing menggunakan filtering dan konversi grayscale.
-3. Terapkan edge detection dan contour detection untuk mendeteksi batas dokumen.
-4. Temukan empat titik sudut (*corner*) dokumen.
-5. Lakukan perspective transform untuk mengoreksi perspektif dokumen.
-6. Terapkan thresholding atau teknik peningkatan kualitas citra untuk meningkatkan keterbacaan dokumen.
-
-**Eksperimen wajib:** Bandingkan Gaussian vs median filtering serta global vs adaptive thresholding; uji sudut miring dan pencahayaan rendah.
-
-**Output:** Citra sebelum/sesudah, visualisasi corner, hasil scan, dan tabel deteksi serta error.
-
-### P02 — Motion Detection & Object Tracking
-
-**Masalah:** Menemukan objek bergerak dan melacak lintasannya dalam video.
-
-**Tahapan:**
-
-1. Rekam minimal **10 video** dengan variasi gerakan.
-2. Ekstraksi frame dari video menggunakan OpenCV.
-3. Deteksi gerakan menggunakan frame differencing atau MOG2.
-4. Lakukan segmentasi objek bergerak dan tentukan bounding box.
-5. Lacak posisi objek menggunakan centroid tracking atau optical flow.
-6. Visualisasikan lintasan dan estimasi kecepatan dalam **pixel/detik**.
-
-**Eksperimen wajib:** Bandingkan frame differencing vs MOG2 dan dua konfigurasi tracking; uji perubahan pencahayaan, kecepatan, dan *occlusion*.
-
-**Output:** Video dengan bounding box dan lintasan, data posisi per frame, grafik, dan tabel metrik.
-
-### P03 — Stereo Vision & Depth Estimation
-
-**Masalah:** Mengestimasi jarak relatif atau kedalaman dari pasangan citra kiri–kanan.
-
-**Tahapan:**
-
-1. Siapkan stereo dataset atau sistem dua kamera.
-2. Lakukan kalibrasi dan *rectification* bila diperlukan.
-3. Konversi pasangan citra menjadi grayscale.
-4. Hitung disparity menggunakan StereoBM dan StereoSGBM.
-5. Lakukan filtering dan validasi disparity.
-6. Hitung depth **hanya jika** baseline dan focal length terkalibrasi tersedia.
-
-**Eksperimen wajib:** Bandingkan StereoBM vs StereoSGBM, variasikan *block size* dan parameter algoritma; analisis area tanpa tekstur serta *occlusion*.
-
-**Output:** Pasangan citra stereo, disparity map, visualisasi kedalaman (jika valid), serta tabel error dan runtime.
-
-> **Catatan:** Jangan mengklaim akurasi jarak dalam cm/mm tanpa kalibrasi metrik dan *ground truth* kedalaman.
-
-### P04 — Visual Inspection & Object Measurement
-
-**Masalah:** Mengukur dimensi komponen atau mendeteksi cacat/ketidaksesuaian produk dari citra.
-
-**Tahapan:**
-
-1. Pilih komponen fisik, misalnya baut atau hasil 3D printing.
-2. Ambil minimal **20 foto** komponen dengan variasi kondisi pengambilan.
-3. Lakukan segmentasi untuk memisahkan objek dari latar belakang.
-4. Terapkan operasi morfologi untuk membersihkan hasil segmentasi.
-5. Lakukan contour detection dan pengukuran fitur geometris objek.
-6. Kalibrasi skala **pixel-ke-mm** menggunakan referensi ukuran yang diketahui.
-7. Bandingkan estimasi dengan ukuran aktual dan/atau aturan toleransi yang ditetapkan.
-
-**Eksperimen wajib:** Bandingkan dua metode segmentasi, variasikan pencahayaan, dan ukur error terhadap penggaris atau jangka sorong.
-
-**Output:** Citra beranotasi, estimasi ukuran, grafik hasil vs referensi, metrik evaluasi, dan confusion matrix bila melakukan klasifikasi.
-
-## 2. Struktur folder pengumpulan program (.zip)
-
-```text
-FinalProject_KelompokXX/
-├── requirements.txt          # Dependensi Python
-├── src/
-│   └── main.py               # Entry point program
-├── dataset/
-│   ├── raw/                  # Data mentah (atau tautan jika terlalu besar)
-│   └── annotations/          # Ground truth / anotasi jika ada
-├── results/
-│   ├── images/
-│   ├── videos/
-│   └── metrics.csv           # Hasil evaluasi kuantitatif
-├── report/
-│   └── laporan.pdf
-├── presentation/
-│   └── presentasi.pdf
-└── demo/
-    └── demo.mp4
+```bash
+pip install -r requirements.txt
+python src/main.py                  # 10 video x 2 detektor x 2 tracker (~1,5 menit)
+python src/main.py v05_berhenti     # satu video saja
+python src/main.py --no-video       # tanpa render video hasil
+python src/make_demo.py             # menyusun demo/demo.mp4
+python src/make_annotations.py      # (opsional) membuat ulang ground truth
 ```
 
-## 3. Format laporan (8–12 halaman, di luar lampiran)
+## Struktur
 
-1. **Pendahuluan** — latar belakang, rumusan masalah, tujuan, dan batasan.
-2. **Metodologi** — dataset, diagram pipeline, algoritma dan persamaan penting, desain eksperimen, serta metrik.
-3. **Implementasi** — arsitektur kode, parameter, dan tahapan pemrosesan beserta contoh hasil.
-4. **Hasil dan Pembahasan** — gambar/video contoh, tabel/grafik, perbandingan metode, kegagalan, dan keterbatasan.
-5. **Kesimpulan** — hasil utama dan kemungkinan pengembangan.
-6. **Referensi** — sumber metode, pustaka, dan dataset yang digunakan.
+```text
+├── requirements.txt
+├── src/
+│   ├── main.py               # entry point: eksperimen, video, CSV, grafik, metrik
+│   ├── common.py             # baca video, resize 640x360, ROI, daftar skenario
+│   ├── detectors.py          # FrameDiffDetector, MOG2Detector, morfologi, contour -> bbox
+│   ├── trackers.py           # CentroidTracker (T1), CentroidLKTracker (T2)
+│   ├── evaluate.py           # precision/recall/F1, position error, ID switch, kecepatan
+│   ├── make_annotations.py   # ground truth semi-otomatis + keyframe manual
+│   └── make_demo.py
+├── dataset/
+│   ├── raw/                  # 10 video rekaman
+│   └── annotations/          # GT bbox per frame (+ manual_keyframes.csv)
+├── results/
+│   ├── images/               # contoh mask, diagram pipeline, lembar verifikasi GT
+│   ├── videos/               # *_tracking.mp4 (bbox+ID+lintasan+kecepatan), *_compare.mp4 (2x2)
+│   ├── tracks/               # posisi per frame: <video>__<detektor>__<tracker>.csv
+│   ├── plots/                # lintasan, posisi & kecepatan vs waktu, ringkasan
+│   ├── metrics.csv           # metrik per video x detektor x tracker
+│   └── metrics_summary.csv   # rata-rata per konfigurasi
+├── report/laporan.pdf        # (+ laporan.md sumber)
+├── presentation/presentasi.pdf   # (+ .pptx yang bisa diedit)
+└── demo/demo.mp4
+```
 
-## 4. Presentasi dan demonstrasi
+## Skenario video
 
-- **Presentasi:** 8 menit.
-- **Demonstrasi aplikasi:** 4 menit.
-- **Rekaman video demonstrasi** dikumpulkan bersama laporan dan berkas program dalam folder `demo/`.
+| No | Video | Skenario | Aspek uji |
+|---|---|---|---|
+| 1 | v01_jalan_pelan | 1 orang jalan santai kiri → kanan | Baseline |
+| 2 | v02_jalan_cepat | 1 orang jalan cepat / setengah lari | Kecepatan |
+| 3 | v03_lari | 1 orang lari (pada rekaman: kiri → kanan) | Kecepatan tinggi |
+| 4 | v04_bolak_balik | jalan, putar balik, kembali | Perubahan arah |
+| 5 | v05_berhenti | jalan, berhenti ±3 detik, lanjut | Objek diam |
+| 6 | v06_dua_berpapasan | 2 orang dari arah berlawanan, berpapasan | Multi-objek, ID tertukar |
+| 7 | v07_dua_beriringan | 2 orang searah berdekatan, lalu berpisah | Objek menempel |
+| 8 | v08_occlusion | lewat di belakang penghalang (tiang) | Occlusion |
+| 9 | v09_lampu_redup | skenario v01 dengan lampu diredupkan | Cahaya rendah |
+| 10 | v10_lampu_berubah | lampu dimatikan/dinyalakan saat orang lewat | Perubahan pencahayaan |
 
----
+## Hasil ringkas (rata-rata 10 video, resolusi proses 640×360)
 
-**Prinsip utama:** Tunjukkan **bagaimana** algoritma bekerja, **seberapa baik** hasilnya, dan **mengapa** terjadi keberhasilan atau kegagalan — bukan hanya menampilkan aplikasi yang berjalan.
+| Detektor | Tracker | Precision | Recall | F1 | Pos. error (px) | Track recall | ID switch | FPS |
+|---|---|---|---|---|---|---|---|---|
+| FrameDiff | Centroid | 0,857 | 0,868 | 0,862 | 15,2 | 0,863 | 3,8 | 414 |
+| FrameDiff | Centroid+LK | 0,857 | 0,868 | 0,862 | 15,6 | 0,891 | 3,5 | 202 |
+| MOG2 | Centroid | 0,840 | 0,891 | 0,865 | 18,3 | 0,870 | 1,3 | 204 |
+| MOG2 | Centroid+LK | 0,840 | 0,891 | 0,865 | 19,3 | 0,914 | 1,9 | 135 |
+
+- **FrameDiff** paling akurat untuk objek yang terus bergerak. **MOG2** unggul saat objek berhenti
+  (v05: F1 0,91 vs 0,77) dan saat cahaya redup (v09: 0,83 vs 0,51).
+- **LK flow** menaikkan track recall dan mengurangi fragmentasi ID, dengan FPS turun.
+- Kegagalan utama: dua orang menempel (satu blob, ID tertukar) dan penghalang yang ikut bergeser.
+
+Catatan: ground truth dibuat semi-otomatis (background plate median + verifikasi visual) dan dilengkapi
+keyframe manual untuk segmen sulit (lihat `dataset/annotations/` dan `results/images/annotation_check_*.jpg`).
+Kecepatan dinyatakan dalam pixel/detik, bukan m/s, karena tidak ada kalibrasi metrik.
