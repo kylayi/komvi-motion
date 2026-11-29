@@ -24,7 +24,7 @@ python src/make_demo.py             # menyusun demo/demo.mp4
 python src/make_annotations.py      # (opsional) membuat ulang ground truth
 python src/experiments_extra.py      # EDA + uji sensitivitas parameter (~3,5 menit)
 python report/build_report.py       # laporan.md -> laporan.pdf (butuh pandoc + Playwright)
-python presentation/make_slides.py  # presentasi.pptx (butuh python-pptx)
+(cd presentation && npm install && npm run build)  # presentasi.pptx (pptxgenjs)
 ```
 
 ## Struktur
