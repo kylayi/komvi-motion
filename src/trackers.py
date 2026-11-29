@@ -137,5 +137,5 @@ class CentroidLKTracker(CentroidTracker):
         return True
 
 
-def make_tracker(name: str):
-    return {"Centroid": CentroidTracker, "Centroid+LK": CentroidLKTracker}[name]()
+def make_tracker(name: str, **params):
+    return {"Centroid": CentroidTracker, "Centroid+LK": CentroidLKTracker}[name](**params)

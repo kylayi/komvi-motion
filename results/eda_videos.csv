@@ -1,0 +1,11 @@
+video,aspect,orig_res,fps,frames,duration_s,frames_with_object,gt_boxes,n_objects,brightness_mean,brightness_min,brightness_max,contrast_mean,box_width_mean,box_area_frac,speed_median,speed_p90
+v01_jalan_pelan,Baseline,1280x720,30.0,366,12.2,262,262,1,155.0,140.1,171.8,53.0,159.1,0.288,61.7,140.0
+v02_jalan_cepat,Kecepatan,3840x2160,30.0,183,6.1,107,107,1,157.4,136.8,172.8,49.0,160.9,0.293,186.7,350.7
+v03_lari,Kecepatan tinggi,3840x2160,30.0,142,4.73,62,62,1,161.2,135.7,174.7,43.5,150.3,0.27,355.0,470.4
+v04_bolak_balik,Perubahan arah,1280x720,30.0,280,9.33,243,243,1,154.7,136.6,173.6,55.5,152.2,0.274,145.7,248.3
+v05_berhenti,Objek diam,1280x720,30.0,318,10.6,249,249,1,152.9,140.3,172.6,55.1,158.8,0.29,71.7,192.2
+v06_dua_berpapasan,"Multi-objek, ID tertukar",3840x2160,30.0,221,7.37,165,266,2,149.4,114.4,175.1,56.8,144.1,0.262,129.2,237.4
+v07_dua_beriringan,Objek menempel,3840x2160,30.0,231,7.7,178,259,2,152.1,115.4,171.4,55.4,133.6,0.244,123.3,221.3
+v08_occlusion,Occlusion,3840x2160,30.0,227,7.57,157,157,1,146.7,127.5,162.7,58.9,161.7,0.296,78.3,283.9
+v09_lampu_redup,Cahaya rendah,1920x1080,30.0,324,10.8,151,151,1,57.3,41.4,86.8,27.7,152.5,0.277,112.5,149.4
+v10_lampu_berubah,Perubahan pencahayaan,1920x1080,30.0,299,9.97,222,222,1,142.1,1.9,212.4,44.4,149.1,0.272,83.3,157.8

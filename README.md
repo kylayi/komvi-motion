@@ -1,5 +1,14 @@
 # Final Project Computer Vision — P02 Motion Detection & Object Tracking
 
+**Anggota kelompok** (Universitas Pendidikan Indonesia):
+
+| NIM | Nama |
+|---|---|
+| 2402756 | Aulia Aufa Zahron |
+| 2402730 | Kaylla Asyifa |
+| 2402905 | Muhammad Nur Kahfi |
+| 2400867 | Reifana Muhamad Al Kindi |
+
 Deteksi objek bergerak dan pelacakan lintasannya pada 10 video kamera statis.
 Proyek ini membandingkan **Frame Differencing vs MOG2** dan dua konfigurasi tracking:
 **Centroid** vs **Centroid + optical flow Lucas-Kanade**. Instruksi tugas asli ada di [`TUGAS.md`](TUGAS.md).
@@ -13,6 +22,9 @@ python src/main.py v05_berhenti     # satu video saja
 python src/main.py --no-video       # tanpa render video hasil
 python src/make_demo.py             # menyusun demo/demo.mp4
 python src/make_annotations.py      # (opsional) membuat ulang ground truth
+python src/experiments_extra.py      # EDA + uji sensitivitas parameter (~3,5 menit)
+python report/build_report.py       # laporan.md -> laporan.pdf (butuh pandoc + Playwright)
+python presentation/make_slides.py  # presentasi.pptx (butuh python-pptx)
 ```
 
 ## Struktur
@@ -26,6 +38,7 @@ python src/make_annotations.py      # (opsional) membuat ulang ground truth
 │   ├── trackers.py           # CentroidTracker (T1), CentroidLKTracker (T2)
 │   ├── evaluate.py           # precision/recall/F1, position error, ID switch, kecepatan
 │   ├── make_annotations.py   # ground truth semi-otomatis + keyframe manual
+│   ├── experiments_extra.py  # EDA dataset & uji sensitivitas parameter
 │   └── make_demo.py
 ├── dataset/
 │   ├── raw/                  # 10 video rekaman
@@ -36,7 +49,9 @@ python src/make_annotations.py      # (opsional) membuat ulang ground truth
 │   ├── tracks/               # posisi per frame: <video>__<detektor>__<tracker>.csv
 │   ├── plots/                # lintasan, posisi & kecepatan vs waktu, ringkasan
 │   ├── metrics.csv           # metrik per video x detektor x tracker
-│   └── metrics_summary.csv   # rata-rata per konfigurasi
+│   ├── metrics_summary.csv   # rata-rata per konfigurasi
+│   ├── eda_videos.csv        # statistik dataset per video
+│   └── sweep_parameters.csv  # uji sensitivitas parameter
 ├── report/laporan.pdf        # (+ laporan.md sumber)
 ├── presentation/presentasi.pdf   # (+ .pptx yang bisa diedit)
 └── demo/demo.mp4

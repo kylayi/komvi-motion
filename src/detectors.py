@@ -90,5 +90,5 @@ class MOG2Detector:
         return boxes_from_mask(m), m
 
 
-def make_detector(name: str):
-    return {"FrameDiff": FrameDiffDetector, "MOG2": MOG2Detector}[name]()
+def make_detector(name: str, **params):
+    return {"FrameDiff": FrameDiffDetector, "MOG2": MOG2Detector}[name](**params)
