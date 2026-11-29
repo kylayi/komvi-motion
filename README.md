@@ -1,81 +1,8 @@
 # Komvi Motion — Motion Detection & Object Tracking
 
-Proyek *computer vision* untuk mendeteksi objek bergerak dan melacak lintasannya pada video dari kamera statis, menggunakan metode klasik berbasis OpenCV.
+Repositori ini berisi Final Project mata kuliah **Computer Vision** kelompok kami. Kami mengambil topik **P02 Motion Detection & Object Tracking**: mendeteksi orang yang bergerak di video lalu melacak lintasannya.
 
-## Fitur
-
-- **Deteksi gerakan** dengan dua metode: *Frame Differencing* dan *background subtraction* MOG2
-- **Segmentasi objek**: morfologi, deteksi kontur, dan *bounding box*
-- **Tracking objek** dengan dua konfigurasi: *centroid tracking* dan *centroid tracking* + *optical flow* Lucas–Kanade
-- **Lintasan dan estimasi kecepatan** dalam pixel/detik
-- **Evaluasi kuantitatif** terhadap *ground truth*: precision, recall, F1, error posisi, ID switch, dan FPS
-- **Visualisasi**: video beranotasi, grafik lintasan dan kecepatan, serta tabel metrik
-
-## Teknologi
-
-Python · OpenCV · NumPy · Matplotlib
-
-## Instalasi
-
-```bash
-git clone https://github.com/kylayi/komvi-motion.git
-cd komvi-motion
-pip install -r requirements.txt
-```
-
-## Cara Menjalankan
-
-```bash
-python src/main.py                  # proses semua video
-python src/main.py v01_jalan_pelan  # proses satu video
-python src/main.py --no-video       # tanpa render video hasil (lebih cepat)
-```
-
-Hasil tersimpan di folder `results/`.
-
-## Struktur Proyek
-
-```text
-komvi-motion/
-├── src/            # kode program (deteksi, tracking, evaluasi)
-├── dataset/
-│   ├── raw/        # video input
-│   └── annotations/# ground truth bounding box
-├── results/        # video hasil, data posisi, grafik, metrik
-├── report/         # laporan
-├── presentation/   # slide presentasi
-└── demo/           # video demonstrasi
-```
-
-## Alur Kerja
-
-1. Ekstraksi frame dari video
-2. Deteksi gerakan (Frame Differencing / MOG2)
-3. Pembersihan mask dengan operasi morfologi
-4. Deteksi kontur dan pembuatan *bounding box*
-5. Tracking objek antar frame (Centroid / Centroid + Lucas–Kanade)
-6. Visualisasi lintasan, perhitungan kecepatan, dan evaluasi
-
-## Keluaran
-
-| Keluaran | Lokasi |
-|---|---|
-| Video dengan bounding box, ID, dan lintasan | `results/videos/` |
-| Data posisi per frame (CSV) | `results/tracks/` |
-| Grafik lintasan, kecepatan, dan perbandingan | `results/plots/` |
-| Tabel metrik evaluasi | `results/metrics.csv` |
-
-## Menggunakan Video Sendiri
-
-Letakkan video (`.mp4` / `.MOV`) di `dataset/raw/`, lalu jalankan `python src/main.py <nama_video>`. Agar dapat dievaluasi, sediakan anotasi *ground truth* di `dataset/annotations/<nama_video>.csv` dengan kolom `frame, obj, x, y, w, h`.
-
-## Batasan
-
-- Dirancang untuk kamera statis
-- Kecepatan dinyatakan dalam pixel/detik (tanpa kalibrasi ke satuan meter)
-- Objek yang saling menempel dapat terdeteksi sebagai satu objek
-
-## Tim
+## Anggota Kelompok
 
 | NIM | Nama |
 |---|---|
@@ -84,4 +11,58 @@ Letakkan video (`.mp4` / `.MOV`) di `dataset/raw/`, lalu jalankan `python src/ma
 | 2402905 | Muhammad Nur Kahfi |
 | 2400867 | Reifana Muhamad Al Kindi |
 
-Universitas Pendidikan Indonesia — Mata Kuliah Computer Vision
+Universitas Pendidikan Indonesia
+
+## Tentang Proyek
+
+Kami merekam sendiri 10 video dengan kamera HP yang diletakkan diam. Setiap video punya skenario berbeda: jalan pelan, jalan cepat, lari, putar balik, berhenti di tengah, dua orang berpapasan, dua orang jalan beriringan, lewat di belakang penghalang, lampu redup, dan lampu dimatikan/dinyalakan.
+
+Dari video-video itu, kami membandingkan:
+- **Deteksi gerakan:** Frame Differencing vs MOG2
+- **Tracking:** Centroid tracking vs Centroid + optical flow Lucas–Kanade
+
+Hasilnya kami evaluasi memakai precision, recall, F1, error posisi, ID switch, kecepatan objek (pixel/detik), dan FPS.
+
+## Isi Repositori
+
+```text
+├── src/            # kode program
+├── dataset/
+│   ├── raw/        # 10 video rekaman kami
+│   └── annotations/# ground truth bounding box
+├── results/        # video hasil, data posisi per frame, grafik, metrics.csv
+├── report/         # laporan (laporan.pdf)
+├── presentation/   # slide presentasi
+└── demo/           # video demo
+```
+
+## Cara Menjalankan
+
+Program kami buat dengan Python, OpenCV, NumPy, dan Matplotlib.
+
+```bash
+pip install -r requirements.txt
+python src/main.py
+```
+
+Kalau hanya ingin menjalankan satu video:
+
+```bash
+python src/main.py v05_berhenti
+```
+
+Semua hasil akan tersimpan di folder `results/`.
+
+## Hasil Singkat
+
+- **Frame Differencing** paling bagus untuk orang yang terus bergerak dengan cahaya normal, dan juga paling cepat.
+- **MOG2** lebih bagus ketika orangnya berhenti atau lampunya redup.
+- Tambahan **optical flow Lucas–Kanade** membuat track lebih jarang putus, tetapi prosesnya lebih lambat.
+- Kesulitan terbesar ada pada dua orang yang berjalan menempel: keduanya terbaca sebagai satu objek sehingga ID-nya sering tertukar.
+
+Pembahasan lengkapnya ada di laporan (`report/laporan.pdf`), dan demonstrasinya bisa dilihat di `demo/demo.mp4`.
+
+## Catatan
+
+- Kecepatan masih dalam satuan pixel/detik karena kamera tidak kami kalibrasi.
+- Ground truth dibuat semi-otomatis lalu kami cek ulang secara visual. Bagian yang sulit (lampu padam, dua orang menempel, dan saat tertutup penghalang) kami labeli manual.
